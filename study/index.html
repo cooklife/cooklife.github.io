@@ -574,12 +574,13 @@
       renderCards();
     }
 
+    const ASSET_VER = "20261219_2120";
     function loadEpisode(idx, autoPlay = false) {
       const cfg = SUBJECTS[curSubj];
       curEpIdx = idx;
       const ep = cfg.episodes[idx];
-      player.poster = `posters/${ep.id}.jpg`;
-      player.src = `videos/${ep.id}.mp4`;
+      player.poster = `posters/${ep.id}.jpg?v=${ASSET_VER}`;
+      player.src = `videos/${ep.id}.mp4?v=${ASSET_VER}`;
       document.getElementById("now-stage").textContent = ep.stage;
       document.getElementById("now-title").textContent = ep.title;
       document.getElementById("now-sub").textContent = ep.sub;
