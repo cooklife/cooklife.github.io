@@ -3,96 +3,151 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>历史原来这么有意思 · 追番剧场</title>
+  <title>七上期末知识剧场 · 历史 · 地理 · 生物</title>
   <style>
     :root {
-      --bg: #0f1e24;
-      --surface: #162b33;
-      --surface-2: #1d3741;
-      --gold: #f0cc80;
-      --gold-dim: rgba(240, 204, 128, 0.28);
-      --crimson: #b53a2c;
+      --bg: #0f1d22;
+      --surface: #162931;
+      --surface-2: #1d3640;
+      --accent: #c03f30;
+      --accent-soft: rgba(192, 63, 48, 0.22);
+      --gold: #f2cf84;
+      --gold-dim: rgba(242, 207, 132, 0.28);
       --jade: #5cc9a7;
-      --text: #f4f5f0;
-      --muted: #9db6bc;
+      --text: #f4f6f2;
+      --muted: #9eb6bc;
     }
+    body[data-subject="geo"] {
+      --bg: #0d1d2c;
+      --surface: #13293e;
+      --surface-2: #1a3752;
+      --accent: #2282ad;
+      --accent-soft: rgba(34, 130, 173, 0.24);
+      --gold: #8ee0ff;
+      --gold-dim: rgba(142, 224, 255, 0.28);
+    }
+    body[data-subject="bio"] {
+      --bg: #0d211b;
+      --surface: #133027;
+      --surface-2: #1a4034;
+      --accent: #239468;
+      --accent-soft: rgba(35, 148, 104, 0.24);
+      --gold: #8df0c4;
+      --gold-dim: rgba(141, 240, 196, 0.28);
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: radial-gradient(circle at top, #18343e 0%, var(--bg) 55%);
+      background: radial-gradient(circle at top, var(--surface-2) 0%, var(--bg) 56%);
       color: var(--text);
       min-height: 100vh;
-      padding-bottom: 48px;
+      padding-bottom: 52px;
+      transition: background 0.3s ease;
     }
+
     header {
       position: sticky;
       top: 0;
-      z-index: 30;
-      background: rgba(15, 30, 36, 0.92);
+      z-index: 40;
+      background: rgba(12, 24, 30, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--gold-dim);
-      padding: 12px 16px;
+      padding: 10px 14px;
     }
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .brand-badge {
-      background: var(--crimson);
-      color: #fff8e8;
+      background: var(--accent);
+      color: #fff;
       font-weight: 700;
-      font-size: 13px;
-      padding: 4px 10px;
+      font-size: 12px;
+      padding: 3px 9px;
       border-radius: 999px;
       border: 1px solid var(--gold);
     }
     .brand h1 {
       margin: 0;
-      font-size: 18px;
+      font-size: 17px;
       color: var(--gold);
-      letter-spacing: 0.5px;
     }
-    .tabs {
-      display: flex;
+    .subject-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .subj-btn {
+      border: 1px solid rgba(255, 255, 255, 0.14);
       background: var(--surface);
-      padding: 4px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-dim);
-    }
-    .tab-btn {
-      border: none;
-      background: transparent;
       color: var(--muted);
+      padding: 9px 6px;
+      border-radius: 12px;
       font-size: 14px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 9px;
+      font-weight: 700;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
       transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: var(--crimson);
-      color: #fff8e8;
+    .subj-btn small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.85;
+    }
+    .subj-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--gold);
+      box-shadow: 0 4px 16px var(--accent-soft);
     }
 
     main {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 14px 16px;
     }
-    .view { display: none; }
-    .view.active { display: block; }
+
+    /* Subject Logic Banner */
+    .logic-banner {
+      background: var(--surface);
+      border: 1px solid var(--gold-dim);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .logic-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .logic-flow {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
 
     /* Player */
     .player-card {
@@ -100,11 +155,10 @@
       border: 1px solid var(--gold-dim);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       margin-bottom: 18px;
     }
     .video-wrap {
-      position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
       background: #000;
@@ -116,81 +170,100 @@
       background: #000;
     }
     .player-meta {
-      padding: 14px 16px;
+      padding: 13px 15px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
-    .now-title {
-      font-size: 17px;
+    .now-stage {
+      display: inline-block;
+      font-size: 11px;
       font-weight: 700;
       color: var(--gold);
+      background: var(--accent-soft);
+      border: 1px solid var(--gold-dim);
+      padding: 2px 8px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .now-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
       line-height: 1.4;
     }
     .now-sub {
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
     }
     .player-actions {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
-      padding-top: 6px;
+      padding-top: 8px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
     .btn {
       border: 1px solid var(--gold-dim);
       background: var(--surface-2);
       color: var(--text);
-      padding: 7px 13px;
+      padding: 7px 12px;
       border-radius: 10px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
     }
     .btn-primary {
-      background: rgba(181, 58, 44, 0.85);
+      background: var(--accent);
       border-color: var(--gold);
-      color: #fff8e8;
+      color: #fff;
     }
     .autoplay-label {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--muted);
       cursor: pointer;
-      user-select: none;
     }
 
-    /* Episode List */
-    .section-title {
-      font-size: 15px;
-      color: var(--gold);
-      margin: 4px 0 12px;
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      margin: 18px 0 10px;
     }
-    .ep-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 12px;
+    .section-head h2 {
+      margin: 0;
+      font-size: 15px;
+      color: var(--gold);
     }
-    .ep-item {
+    .section-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Logical Timeline / Step List */
+    .ep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ep-row {
       display: flex;
       gap: 12px;
+      align-items: center;
       background: var(--surface);
-      border: 1px solid rgba(240, 204, 128, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 14px;
       padding: 10px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.2s, background 0.2s;
+      transition: all 0.2s;
     }
-    .ep-item:hover { border-color: var(--gold); }
-    .ep-item.playing {
+    .ep-row:hover { border-color: var(--gold); }
+    .ep-row.playing {
       background: var(--surface-2);
       border-color: var(--gold);
       box-shadow: 0 0 0 1px var(--gold);
@@ -204,26 +277,30 @@
       background: #0a1418;
     }
     .ep-info {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      min-width: 0;
-      gap: 4px;
+      gap: 3px;
     }
-    .ep-top {
+    .ep-badges {
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      flex-wrap: wrap;
     }
-    .ep-code {
-      color: var(--gold);
+    .ep-step {
+      font-size: 11px;
       font-weight: 700;
+      color: var(--gold);
+      background: var(--accent-soft);
+      padding: 1px 7px;
+      border-radius: 6px;
     }
     .ep-watched {
-      color: var(--jade);
       font-size: 11px;
-      background: rgba(92, 201, 167, 0.14);
+      color: var(--jade);
+      background: rgba(92, 201, 167, 0.15);
       padding: 1px 6px;
       border-radius: 6px;
     }
@@ -232,58 +309,27 @@
       font-weight: 600;
       color: var(--text);
       line-height: 1.35;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
     .ep-sub {
       font-size: 12px;
       color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    /* Cards View */
-    .filter-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .filter-pill {
-      border: 1px solid var(--gold-dim);
-      background: var(--surface);
-      color: var(--muted);
-      padding: 6px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-pill.active {
-      background: var(--gold);
-      color: #162228;
-      border-color: var(--gold);
-    }
+    /* Subject Cheat-Sheet Cards Grid */
     .card-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+      gap: 11px;
     }
     .study-card {
       background: var(--surface);
-      border: 1px solid rgba(240, 204, 128, 0.22);
+      border: 1px solid var(--gold-dim);
       border-radius: 14px;
       overflow: hidden;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.2s;
+      transition: transform 0.15s;
     }
-    .study-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--gold);
-    }
+    .study-card:hover { transform: translateY(-2px); }
     .study-card img {
       width: 100%;
       aspect-ratio: 9 / 14;
@@ -293,9 +339,8 @@
     }
     .study-card-cap {
       padding: 8px 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--text);
       line-height: 1.3;
     }
     .study-card-tag {
@@ -351,64 +396,72 @@
     }
   </style>
 </head>
-<body>
+<body data-subject="history">
   <header>
     <div class="header-inner">
-      <div class="brand">
-        <span class="brand-badge">七上期末</span>
-        <h1>历史原来这么有意思</h1>
+      <div class="top-row">
+        <div class="brand">
+          <span class="brand-badge">七上期末</span>
+          <h1 id="header-title">历史 · 时空剧场</h1>
+        </div>
+        <span id="watched-summary" style="font-size:12px;color:var(--muted);"></span>
       </div>
-      <div class="tabs">
-        <button class="tab-btn active" data-tab="theater">🎬 追番剧场 (7)</button>
-        <button class="tab-btn" data-tab="cards">🃏 速记卡 (16)</button>
+      <div class="subject-nav">
+        <button class="subj-btn active" data-subj="history">
+          <span>📜 历史</span>
+          <small>7集动画 · 10卡</small>
+        </button>
+        <button class="subj-btn" data-subj="geo">
+          <span>🌏 地理</span>
+          <small>3集图解 · 3卡</small>
+        </button>
+        <button class="subj-btn" data-subj="bio">
+          <span>🧬 生物</span>
+          <small>4集实验 · 3卡</small>
+        </button>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- Theater View -->
-    <section id="view-theater" class="view active">
-      <div class="player-card">
-        <div class="video-wrap">
-          <video id="player" controls playsinline preload="metadata"></video>
-        </div>
-        <div class="player-meta">
-          <div>
-            <div id="now-title" class="now-title"></div>
-            <div id="now-sub" class="now-sub"></div>
-          </div>
-          <div class="player-actions">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button id="btn-open-card" class="btn btn-primary">🃏 本集速记卡</button>
-              <button id="btn-next-ep" class="btn">下一集 →</button>
-            </div>
-            <label class="autoplay-label">
-              <input type="checkbox" id="chk-autoplay" checked /> 自动连播下一集
-            </label>
-          </div>
-        </div>
-      </div>
+    <div class="logic-banner">
+      <div id="logic-title" class="logic-title"></div>
+      <div id="logic-flow" class="logic-flow"></div>
+    </div>
 
-      <div class="section-title">
-        <span>全部剧集 · 随点随看</span>
-        <span id="watched-count" style="font-size:12px;color:var(--muted);"></span>
+    <div class="player-card">
+      <div class="video-wrap">
+        <video id="player" controls playsinline preload="metadata"></video>
       </div>
-      <div id="ep-grid" class="ep-grid"></div>
-    </section>
+      <div class="player-meta">
+        <span id="now-stage" class="now-stage"></span>
+        <div id="now-title" class="now-title"></div>
+        <div id="now-sub" class="now-sub"></div>
+        <div class="player-actions">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btn-open-card" class="btn btn-primary">🃏 本集考前速记卡</button>
+            <button id="btn-next-ep" class="btn">下一集 →</button>
+          </div>
+          <label class="autoplay-label">
+            <input type="checkbox" id="chk-autoplay" checked /> 自动连播本学科下一集
+          </label>
+        </div>
+      </div>
+    </div>
 
-    <!-- Cards View -->
-    <section id="view-cards" class="view">
-      <div class="filter-bar">
-        <button class="filter-pill active" data-cat="all">全部 (16)</button>
-        <button class="filter-pill" data-cat="history">历史 (10)</button>
-        <button class="filter-pill" data-cat="geo">地理 (3)</button>
-        <button class="filter-pill" data-cat="bio">生物 (3)</button>
-      </div>
-      <div id="card-grid" class="card-grid"></div>
-    </section>
+    <div class="section-head">
+      <h2 id="ep-sec-title">本学科剧集</h2>
+      <span id="ep-sec-hint">按逻辑顺序随点随看</span>
+    </div>
+    <div id="ep-list" class="ep-list"></div>
+
+    <div class="section-head" style="margin-top:26px;">
+      <h2 id="card-sec-title">本学科 10 秒考前速记卡</h2>
+      <span>点开大图可左右滑动</span>
+    </div>
+    <div id="card-grid" class="card-grid"></div>
   </main>
 
-  <!-- Fullscreen Card Lightbox -->
   <div id="lightbox" class="lightbox">
     <div class="lb-bar">
       <span id="lb-title"></span>
@@ -424,74 +477,124 @@
   </div>
 
   <script>
-    const EPISODES = [
-      { id: "ep01", code: "EP01", title: "周天子把江山分给亲戚，为什么最后把自己分没了？", sub: "西周分封制与春秋争霸（第4—5课）", card: "h_ep01" },
-      { id: "ep02", code: "EP02", title: "七国混战，最落后的秦国凭什么逆袭？", sub: "战国七雄、商鞅变法与都江堰（第6课）", card: "h_ep02" },
-      { id: "ep03", code: "EP03", title: "秦始皇统一后有多拼？这么强的大秦怎么15年就没了？", sub: "秦统一中国、巩固统一与秦末起义（第9—10课）", card: "h_ep03" },
-      { id: "ep04", code: "EP04", title: "皇帝送了我一块地，为什么花的是我爸的钱？", sub: "文景之治与汉武帝推恩令（第11—12课）", card: "h_3" },
-      { id: "ep05", code: "EP05", title: "张骞被抓十几年还不放弃，丝绸之路到底怎么打通的？", sub: "东汉兴衰与丝绸之路（第13—14课）", card: "h_ep05" },
-      { id: "ep06", code: "EP06", title: "以少胜多的神操作：从赤壁之战到江南逆袭", sub: "三国鼎立、两晋与江南地区开发（第四单元上）", card: "h_ep06" },
-      { id: "ep07", code: "EP07", title: "皇帝强迫全族改姓穿汉服，北方怎么越融越强？", sub: "北魏孝文帝改革与民族交融（第四单元下）", card: "h_ep07" }
-    ];
+    const SUBJECTS = {
+      history: {
+        header: "历史 · 时空剧场",
+        logicTitle: "📜 历史学习主线：按朝代时间轴串起因果",
+        logicFlow: "史前文明(H1) → 西周分封与春秋(EP01) → 战国商鞅变法(EP02) → 百家争鸣(H2) → 秦统一与灭亡(EP03) → 西汉推恩令与大一统(EP04/H3) → 东汉丝绸之路(EP05) → 三国江南开发(EP06) → 北魏民族交融(EP07) → 科技文化(H4)",
+        epHeading: "历史主线连续剧（按朝代顺序）",
+        cardHeading: "历史 10 张考前速记卡（含全景专题）",
+        episodes: [
+          { id: "ep01", stage: "第1站 · 夏商周→春秋", title: "周天子把江山分给亲戚，为什么最后把自己分没了？", sub: "西周分封制与春秋争霸（第4—5课）", card: "h_ep01" },
+          { id: "ep02", stage: "第2站 · 战国变革", title: "七国混战，最落后的秦国凭什么逆袭？", sub: "战国七雄、商鞅变法与都江堰（第6课）", card: "h_ep02" },
+          { id: "ep03", stage: "第3站 · 秦朝大一统", title: "秦始皇统一后有多拼？这么强的大秦怎么15年就没了？", sub: "秦统一中国、巩固统一与秦末起义（第9—10课）", card: "h_ep03" },
+          { id: "ep04", stage: "第4站 · 西汉鼎盛", title: "皇帝送了我一块地，为什么花的是我爸的钱？", sub: "文景之治与汉武帝推恩令（第11—12课）", card: "h_3" },
+          { id: "ep05", stage: "第5站 · 东汉与丝路", title: "张骞被抓十几年还不放弃，丝绸之路到底怎么打通的？", sub: "东汉兴衰与丝绸之路（第13—14课）", card: "h_ep05" },
+          { id: "ep06", stage: "第6站 · 三国两晋", title: "以少胜多的神操作：从赤壁之战到江南逆袭", sub: "三国鼎立、两晋与江南地区开发（第四单元上）", card: "h_ep06" },
+          { id: "ep07", stage: "第7站 · 民族交融", title: "皇帝强迫全族改姓穿汉服，北方怎么越融越强？", sub: "北魏孝文帝改革与民族交融（第四单元下）", card: "h_ep07" }
+        ],
+        cards: [
+          { id: "h_1",    tag: "第1—3课 · 史前", title: "H1 史前与早期文明" },
+          { id: "h_ep01", tag: "第4—5课 · 先秦", title: "EP01 西周分封制与春秋争霸" },
+          { id: "h_ep02", tag: "第6课 · 战国",   title: "EP02 商鞅变法与都江堰" },
+          { id: "h_2",    tag: "第7课 · 思想",   title: "H2 百家争鸣名人堂" },
+          { id: "h_ep03", tag: "第9—10课 · 秦朝", title: "EP03 秦统一与秦末起义" },
+          { id: "h_3",    tag: "第11—12课 · 西汉", title: "H3 汉武帝大一统全景" },
+          { id: "h_ep05", tag: "第13—14课 · 丝路", title: "EP05 东汉兴衰与丝绸之路" },
+          { id: "h_ep06", tag: "第四单元上 · 江南", title: "EP06 三国鼎立与江南开发" },
+          { id: "h_ep07", tag: "第四单元下 · 交融", title: "EP07 孝文帝改革与民族交融" },
+          { id: "h_4",    tag: "全册汇总 · 文化", title: "H4 科技文化名人堂" }
+        ]
+      },
+      geo: {
+        header: "地理 · 中国探索局",
+        logicTitle: "🌏 地理学习主线：自然条件决定河流与生产生活",
+        logicFlow: "第一步：看懂地形三级阶梯与秦岭淮河气候线(GEO01/G1) → 第二步：推导长江黄河水能航运与治理(GEO02/G2) → 第三步：理解东耕西牧南稻北麦、工业与水资源交通(GEO03/G3)",
+        epHeading: "地理动态图解短片（按因果顺序）",
+        cardHeading: "地理 3 张地图速记卡（含黄河/水资源补漏）",
+        episodes: [
+          { id: "geo01", stage: "第1步 · 自然骨架", title: "两条线看懂全中国：三级阶梯与秦岭—淮河", sub: "西高东低地势 · 1月0°C/800mm · 400mm线", card: "g_1" },
+          { id: "geo02", stage: "第2步 · 大河动脉", title: "中国第一大河长江的“两副面孔”与黄河对比", sub: "水能宝库/黄金水道 · 黄河地上河 · 量位冰沙速能汛", card: "g_2" },
+          { id: "geo03", stage: "第3步 · 生产生活", title: "东耕西牧、南稻北麦：中国的饭碗和工厂怎么摆？", sub: "农业差异 · 四大工业基地 · 南水北调与交通口诀", card: "g_3" }
+        ],
+        cards: [
+          { id: "g_1", tag: "一二章 · 自然环境", title: "G1 疆域人口与地形气候" },
+          { id: "g_2", tag: "第二章 · 河流湖泊", title: "G2 长江黄河与河流口诀" },
+          { id: "g_3", tag: "三四章 · 生产补漏", title: "G3 农工业水资源与交通" }
+        ]
+      },
+      bio: {
+        header: "生物 · 生命科学实验室",
+        logicTitle: "🧬 生物学习主线：植物引擎 → 人体排泄 → 神经免疫与生态",
+        logicFlow: "模块一：植物的一生与三大隐藏引擎(BIO01–02/B1) → 模块二：人体超级净水厂尿液形成(BIO03/B2) → 模块三：大脑反射弧、免疫特工队与生态瓶(BIO04/B3)",
+        epHeading: "生物科幻解密短片（按系统顺序）",
+        cardHeading: "生物 3 张结构速记卡（含激素/免疫/生态补漏）",
+        episodes: [
+          { id: "bio01", stage: "模块1 · 植物繁殖", title: "假如地球没有昆虫，花怎么变成桃子？", sub: "种子萌发 · 根尖四区 · 双受精与子房胚珠发育", card: "b_1" },
+          { id: "bio02", stage: "模块2 · 植物引擎", title: "火星基地种菜指南：植物的三大隐藏引擎", sub: "导管筛管与气孔 · 光合实验 vs 呼吸作用 · 新疆瓜果甜", card: "b_1" },
+          { id: "bio03", stage: "模块3 · 人体排泄", title: "人体超级净水厂：一滴血怎么变成尿液？", sub: "肾单位 · 滤过与重吸收 · 尿检异常反推病变", card: "b_2" },
+          { id: "bio04", stage: "模块4 · 调节免疫生态", title: "大脑指挥部、免疫特工队与生态瓶", sub: "反射弧与眼耳 · 传染病三措施与三道防线 · 食物链铁律", card: "b_3" }
+        ],
+        cards: [
+          { id: "b_1", tag: "植物生理 · 高频实验", title: "B1 植物一生与三大作用" },
+          { id: "b_2", tag: "人体调节 · 排泄神经", title: "B2 排泄感官与神经激素" },
+          { id: "b_3", tag: "目录补漏 · 免疫生态", title: "B3 传染病免疫与生态系统" }
+        ]
+      }
+    };
 
-    const CARDS = [
-      { id: "h_1",    cat: "history", tag: "历史 · 第1—3课",   title: "H1 史前与早期文明" },
-      { id: "h_ep01", cat: "history", tag: "历史 · 第4—5课",   title: "EP01 西周分封制与春秋争霸" },
-      { id: "h_ep02", cat: "history", tag: "历史 · 第6课",     title: "EP02 商鞅变法与都江堰" },
-      { id: "h_2",    cat: "history", tag: "历史 · 第7课",     title: "H2 百家争鸣名人堂" },
-      { id: "h_ep03", cat: "history", tag: "历史 · 第9—10课",  title: "EP03 秦统一与秦末起义" },
-      { id: "h_3",    cat: "history", tag: "历史 · 第11—12课", title: "H3 汉武帝大一统全景" },
-      { id: "h_ep05", cat: "history", tag: "历史 · 第13—14课", title: "EP05 东汉兴衰与丝绸之路" },
-      { id: "h_ep06", cat: "history", tag: "历史 · 第四单元上", title: "EP06 三国鼎立与江南开发" },
-      { id: "h_ep07", cat: "history", tag: "历史 · 第四单元下", title: "EP07 孝文帝改革与民族交融" },
-      { id: "h_4",    cat: "history", tag: "历史 · 科技文化",  title: "H4 科技文化名人堂" },
-      { id: "g_1",    cat: "geo",     tag: "地理 · 一二章",    title: "G1 疆域人口与地形气候" },
-      { id: "g_2",    cat: "geo",     tag: "地理 · 河流",      title: "G2 长江黄河与河流口诀" },
-      { id: "g_3",    cat: "geo",     tag: "地理 · 农工交通",  title: "G3 农工业水资源与交通" },
-      { id: "b_1",    cat: "bio",     tag: "生物 · 植物",      title: "B1 植物一生与三大作用" },
-      { id: "b_2",    cat: "bio",     tag: "生物 · 人体调节",  title: "B2 排泄感官与神经激素" },
-      { id: "b_3",    cat: "bio",     tag: "生物 · 免疫生态",  title: "B3 传染病免疫与生态系统" }
-    ];
-
-    const STORE_KEY = "study_theater_watched_v3";
+    const STORE_KEY = "study_theater_watched_v4";
     let watched = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || "[]"));
+    let curSubj = "history";
     let curEpIdx = 0;
-    let curFilter = "all";
-    let lbList = CARDS;
+    let lbList = [];
     let lbIdx = 0;
 
     const player = document.getElementById("player");
-    const nowTitle = document.getElementById("now-title");
-    const nowSub = document.getElementById("now-sub");
-    const epGrid = document.getElementById("ep-grid");
-    const watchedCount = document.getElementById("watched-count");
     const chkAutoplay = document.getElementById("chk-autoplay");
 
-    function saveWatched() {
-      localStorage.setItem(STORE_KEY, JSON.stringify([...watched]));
-      watchedCount.textContent = `已看 ${watched.size} / ${EPISODES.length} 集`;
+    function updateWatchedBadge() {
+      const total = Object.values(SUBJECTS).reduce((s, x) => s + x.episodes.length, 0);
+      document.getElementById("watched-summary").textContent = `已看 ${watched.size} / ${total} 集`;
+    }
+
+    function switchSubject(subj) {
+      curSubj = subj;
+      curEpIdx = 0;
+      document.body.dataset.subject = subj;
+      document.querySelectorAll(".subj-btn").forEach(b => b.classList.toggle("active", b.dataset.subj === subj));
+      const cfg = SUBJECTS[subj];
+      document.getElementById("header-title").textContent = cfg.header;
+      document.getElementById("logic-title").textContent = cfg.logicTitle;
+      document.getElementById("logic-flow").textContent = cfg.logicFlow;
+      document.getElementById("ep-sec-title").textContent = cfg.epHeading;
+      document.getElementById("card-sec-title").textContent = cfg.cardHeading;
+      player.pause();
+      loadEpisode(0, false);
+      renderCards();
     }
 
     function loadEpisode(idx, autoPlay = false) {
+      const cfg = SUBJECTS[curSubj];
       curEpIdx = idx;
-      const ep = EPISODES[idx];
+      const ep = cfg.episodes[idx];
       player.poster = `posters/${ep.id}.jpg`;
       player.src = `videos/${ep.id}.mp4`;
-      nowTitle.textContent = `${ep.code} · ${ep.title}`;
-      nowSub.textContent = ep.sub;
+      document.getElementById("now-stage").textContent = ep.stage;
+      document.getElementById("now-title").textContent = ep.title;
+      document.getElementById("now-sub").textContent = ep.sub;
       renderEpisodes();
-      if (autoPlay) {
-        player.play().catch(() => {});
-      }
+      if (autoPlay) player.play().catch(() => {});
     }
 
     function renderEpisodes() {
-      epGrid.innerHTML = EPISODES.map((ep, i) => `
-        <div class="ep-item ${i === curEpIdx ? "playing" : ""}" onclick="selectEp(${i})">
-          <img class="ep-thumb" src="posters/${ep.id}.jpg" alt="${ep.code}" loading="lazy" />
+      const eps = SUBJECTS[curSubj].episodes;
+      document.getElementById("ep-list").innerHTML = eps.map((ep, i) => `
+        <div class="ep-row ${i === curEpIdx ? "playing" : ""}" onclick="selectEp(${i})">
+          <img class="ep-thumb" src="posters/${ep.id}.jpg" alt="${ep.id}" loading="lazy" />
           <div class="ep-info">
-            <div class="ep-top">
-              <span class="ep-code">${ep.code}</span>
+            <div class="ep-badges">
+              <span class="ep-step">${ep.stage}</span>
               ${watched.has(ep.id) ? '<span class="ep-watched">已看</span>' : ""}
             </div>
             <div class="ep-title">${ep.title}</div>
@@ -499,49 +602,13 @@
           </div>
         </div>
       `).join("");
-      saveWatched();
+      updateWatchedBadge();
     }
 
-    window.selectEp = function(i) {
-      loadEpisode(i, true);
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
-    player.addEventListener("ended", () => {
-      watched.add(EPISODES[curEpIdx].id);
-      renderEpisodes();
-      if (chkAutoplay.checked && curEpIdx + 1 < EPISODES.length) {
-        loadEpisode(curEpIdx + 1, true);
-      }
-    });
-
-    document.getElementById("btn-next-ep").addEventListener("click", () => {
-      loadEpisode((curEpIdx + 1) % EPISODES.length, true);
-    });
-
-    document.getElementById("btn-open-card").addEventListener("click", () => {
-      const cardId = EPISODES[curEpIdx].card;
-      const idx = CARDS.findIndex(c => c.id === cardId);
-      openLightbox(CARDS, idx >= 0 ? idx : 0);
-    });
-
-    // Tabs
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-        document.getElementById(`view-${tab}`).classList.add("active");
-        if (tab !== "theater") player.pause();
-      });
-    });
-
-    // Cards view
     function renderCards() {
-      const list = curFilter === "all" ? CARDS : CARDS.filter(c => c.cat === curFilter);
-      document.getElementById("card-grid").innerHTML = list.map((c, i) => `
-        <div class="study-card" onclick="openFilteredCard(${i})">
+      const cards = SUBJECTS[curSubj].cards;
+      document.getElementById("card-grid").innerHTML = cards.map((c, i) => `
+        <div class="study-card" onclick="openSubjCard(${i})">
           <img src="cards/${c.id}.jpg" alt="${c.title}" loading="lazy" />
           <div class="study-card-cap">
             <div class="study-card-tag">${c.tag}</div>
@@ -551,25 +618,45 @@
       `).join("");
     }
 
-    window.openFilteredCard = function(i) {
-      const list = curFilter === "all" ? CARDS : CARDS.filter(c => c.cat === curFilter);
-      openLightbox(list, i);
+    window.selectEp = function(i) {
+      loadEpisode(i, true);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     };
 
-    document.querySelectorAll(".filter-pill").forEach(p => {
-      p.addEventListener("click", () => {
-        document.querySelectorAll(".filter-pill").forEach(x => x.classList.remove("active"));
-        p.classList.add("active");
-        curFilter = p.dataset.cat;
-        renderCards();
-      });
+    window.openSubjCard = function(i) {
+      openLightbox(SUBJECTS[curSubj].cards, i);
+    };
+
+    player.addEventListener("ended", () => {
+      const eps = SUBJECTS[curSubj].episodes;
+      watched.add(eps[curEpIdx].id);
+      localStorage.setItem(STORE_KEY, JSON.stringify([...watched]));
+      renderEpisodes();
+      if (chkAutoplay.checked && curEpIdx + 1 < eps.length) {
+        loadEpisode(curEpIdx + 1, true);
+      }
+    });
+
+    document.getElementById("btn-next-ep").addEventListener("click", () => {
+      const eps = SUBJECTS[curSubj].episodes;
+      loadEpisode((curEpIdx + 1) % eps.length, true);
+    });
+
+    document.getElementById("btn-open-card").addEventListener("click", () => {
+      const cfg = SUBJECTS[curSubj];
+      const cardId = cfg.episodes[curEpIdx].card;
+      const idx = cfg.cards.findIndex(c => c.id === cardId);
+      openLightbox(cfg.cards, idx >= 0 ? idx : 0);
+    });
+
+    document.querySelectorAll(".subj-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchSubject(btn.dataset.subj));
     });
 
     // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lbImg = document.getElementById("lb-img");
     const lbTitle = document.getElementById("lb-title");
-
     function openLightbox(list, idx) {
       lbList = list;
       lbIdx = idx;
@@ -582,28 +669,16 @@
       lbTitle.textContent = `${c.title} (${lbIdx + 1}/${lbList.length})`;
     }
     document.getElementById("lb-close").addEventListener("click", () => lightbox.classList.remove("open"));
-    document.getElementById("lb-prev").addEventListener("click", () => {
-      lbIdx = (lbIdx - 1 + lbList.length) % lbList.length;
-      updateLightbox();
-    });
-    document.getElementById("lb-next").addEventListener("click", () => {
-      lbIdx = (lbIdx + 1) % lbList.length;
-      updateLightbox();
-    });
-
-    // Touch swipe for lightbox
+    document.getElementById("lb-prev").addEventListener("click", () => { lbIdx = (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); });
+    document.getElementById("lb-next").addEventListener("click", () => { lbIdx = (lbIdx + 1) % lbList.length; updateLightbox(); });
     let touchX = 0;
     lightbox.addEventListener("touchstart", e => { touchX = e.changedTouches[0].screenX; });
     lightbox.addEventListener("touchend", e => {
       const dx = e.changedTouches[0].screenX - touchX;
-      if (Math.abs(dx) > 45) {
-        lbIdx = dx < 0 ? (lbIdx + 1) % lbList.length : (lbIdx - 1 + lbList.length) % lbList.length;
-        updateLightbox();
-      }
+      if (Math.abs(dx) > 45) { lbIdx = dx < 0 ? (lbIdx + 1) % lbList.length : (lbIdx - 1 + lbList.length) % lbList.length; updateLightbox(); }
     });
 
-    loadEpisode(0, false);
-    renderCards();
+    switchSubject("history");
   </script>
 </body>
 </html>
